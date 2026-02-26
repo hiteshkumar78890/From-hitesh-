@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surprise for Chiji 💗</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffc0cb;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+h1 {
+    font-size: 50px;
+    color: white;
+    text-shadow: 0 0 10px red, 0 0 20px red;
+    opacity: 0;
+    transition: 1s;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+    box-shadow: 0 0 10px red;
+}
+
+button:hover {
+    background: #ff4d6d;
+    color: white;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="center">
+
+    <button onclick="showLove()">Click here Chiji 💗</button>
+
+    <h1 id="loveText">❤️💗 I love you Chiji 💗❤️</h1>
+
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("music").play();
+    document.getElementById("loveText").style.opacity = "1";
+    for (let i = 0; i < 50; i++) {
+        createHeart();
+    }
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 40) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
